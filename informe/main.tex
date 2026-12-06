@@ -1,0 +1,274 @@
+% ================================================
+% ACTUALIZACION TECNOLOGICA - SIS-2420
+% ACTIVIDAD 20 - INFORME TECNICO
+% ================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{imagenes/}}
+\definecolor{azul}{HTML}{17365D}
+
+% Codigo fuente (acepta tildes)
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red!70!black},
+  numbers=left, numberstyle=\tiny,
+  frame=single, breaklines=true, showstringspaces=false,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+}
+
+% Muestra una imagen si existe; si no, un recuadro aviso
+\newcommand{\imagenopcional}[3]{%
+  \IfFileExists{#1}{\includegraphics[#2]{#1}}%
+  {\fbox{\parbox{0.8\textwidth}{\centering\vspace{1cm}Insertar #3\vspace{1cm}}}}}
+
+% Encabezado y pie
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{SIS-2420}
+\fancyhead[R]{Actualización Tecnológica}
+\fancyfoot[L]{Actividad 20}
+\fancyfoot[R]{Página \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\setlength{\headheight}{16pt}
+
+\begin{document}
+
+% ================================================
+% 1. PORTADA INSTITUCIONAL
+% ================================================
+\begin{titlepage}
+\begin{center}
+  \begin{minipage}[c]{0.30\textwidth}\centering
+    \imagenopcional{uto.png}{width=2.5cm,height=2.5cm,keepaspectratio}{logo UTO}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.30\textwidth}\centering
+    \imagenopcional{FNUI.png}{width=2.5cm,height=2.5cm,keepaspectratio}{logo FNI}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.30\textwidth}\centering
+    \imagenopcional{sistemas-informatica.png}{width=2.5cm,height=2.5cm,keepaspectratio}{logo carrera}
+  \end{minipage}
+
+  \vspace{1cm}
+  \textbf{UNIVERSIDAD TÉCNICA DE ORURO}\\[3pt]
+  \textbf{FACULTAD NACIONAL DE INGENIERÍA}\\[3pt]
+  \textbf{INGENIERÍA DE SISTEMAS E INFORMÁTICA}
+
+  \vspace{0.3cm}
+  {\color{azul}\rule{\textwidth}{1.5pt}}
+  \vspace{1.5cm}
+
+  {\Large\textbf{ACTIVIDAD 20}}\\[0.5cm]
+  {\Large\textbf{EVALUACIÓN INTEGRAL DE ACTUALIZACIÓN TECNOLÓGICA}}\\[1cm]
+  {\LARGE\textbf{SISTEMA DE CONTROL DE NOTAS}}
+
+  \vspace{1.5cm}
+  \begin{flushleft}
+  \textbf{Asignatura:} Actualización Tecnológica\\
+  \textbf{Sigla:} SIS-2420\\
+  \textbf{Docente:} Ing. Erwin Saul Serrudo Condori\\
+  \textbf{Auxiliar:} Univ. Ninoska Carolina Cota Huallata\\
+  \textbf{Estudiante:} Calderon Ordoñez Jhonatan Javier\\
+  \textbf{Usuario de GitHub:} jhonatancalderon-hash\\
+  \textbf{Gestión:} II/2026\\
+  \textbf{Fecha:} \today
+  \end{flushleft}
+\end{center}
+\end{titlepage}
+
+% ================================================
+% 2. INDICE AUTOMATICO
+% ================================================
+\tableofcontents
+\listoftables
+\listoffigures
+\lstlistoflistings
+\newpage
+
+% ================================================
+% 3. INTRODUCCION
+% ================================================
+\section{Introducción}
+\label{sec:introduccion}
+El presente informe documenta el desarrollo del Sistema de Control de Notas,
+un proyecto de software básico elaborado para la asignatura de Actualización
+Tecnológica. En él se integran Git y GitHub para el control de versiones
+\parencite{git}, Python para el desarrollo del programa \parencite{python},
+PlantUML para el modelado \parencite{plantuml} y \LaTeX{} para la documentación
+\parencite{lamport1994}. La estructura del sistema se describe en la
+Sección~\ref{sec:descripcion} y su desarrollo en la Sección~\ref{sec:desarrollo}.
+
+% ================================================
+% 4. OBJETIVO
+% ================================================
+\section{Objetivo del proyecto}
+\subsection{Objetivo general}
+Desarrollar y documentar un sistema de control de notas en Python, aplicando de
+forma integral las herramientas estudiadas durante el semestre.
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+  \item Crear un repositorio público en GitHub y planificar las tareas con Issues.
+  \item Organizar el trabajo mediante un tablero Kanban.
+  \item Elaborar un diagrama de casos de uso con PlantUML.
+  \item Desarrollar un programa funcional con menú interactivo en Python.
+  \item Documentar el proyecto con Markdown y elaborar este informe en \LaTeX{}.
+\end{itemize}
+
+% ================================================
+% 5. DESCRIPCION DEL SISTEMA
+% ================================================
+\section{Descripción del sistema}
+\label{sec:descripcion}
+El sistema es un programa de consola que permite registrar calificaciones de
+estudiantes, consultarlas y calcular promedios. Los datos se almacenan en el
+archivo \texttt{datos/registros.txt}. Las funcionalidades se resumen en la
+Tabla~\ref{tab:funcionalidades}.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{|c|l|l|}
+    \hline
+    \textbf{Opción} & \textbf{Funcionalidad} & \textbf{Descripción} \\
+    \hline
+    1 & Registrar calificación & Guarda estudiante, materia y nota (0 a 100). \\
+    2 & Mostrar calificaciones & Lista los registros guardados. \\
+    3 & Calcular promedio & Promedio general y por estudiante. \\
+    4 & Salir & Finaliza el programa. \\
+    \hline
+  \end{tabular}
+  \caption{Funcionalidades del sistema}
+  \label{tab:funcionalidades}
+\end{table}
+
+% ================================================
+% 6. DIAGRAMA UML
+% ================================================
+\section{Diagrama UML}
+\label{sec:uml}
+Se elaboró un diagrama de casos de uso con PlantUML. Su código fuente se
+encuentra en \texttt{diagramas/diagrama.puml} y el resultado se muestra en la
+Figura~\ref{fig:uml}.
+
+\begin{figure}[htbp]
+  \centering
+  \imagenopcional{diagrama.png}{width=0.9\textwidth}{diagrama.png}
+  \caption{Diagrama de casos de uso del sistema}
+  \label{fig:uml}
+\end{figure}
+
+% ================================================
+% 7. DESARROLLO DEL PROGRAMA
+% ================================================
+\section{Desarrollo del programa}
+\label{sec:desarrollo}
+\subsection{Planificación y flujo de trabajo}
+El trabajo se planificó con dos Issues, resueltos mediante ramas, Pull Requests
+y Merge (Tabla~\ref{tab:issues}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{|c|l|l|l|}
+    \hline
+    \textbf{Issue} & \textbf{Tarea} & \textbf{Etiqueta} & \textbf{Rama} \\
+    \hline
+    \#1 & Desarrollar el programa en Python & feature & issue-1-desarrollo-python \\
+    \#2 & Elaborar la documentación & documentation & issue-2-documentacion \\
+    \hline
+  \end{tabular}
+  \caption{Issues del proyecto (Milestone: Actividad 20)}
+  \label{tab:issues}
+\end{table}
+
+\subsection{Programa en Python}
+El programa aplica variables, operadores, entrada y salida, condicionales,
+repetitivas, funciones, listas y diccionarios, y manejo de archivos. Su código
+completo se presenta en el Listado~\ref{cod:main}, en la página
+\pageref{cod:main}.
+
+\lstinputlisting[language=Python,caption={Programa principal main.py},label={cod:main}]{main.py}
+
+% ================================================
+% 8. RESULTADOS
+% ================================================
+\section{Resultados obtenidos}
+\label{sec:resultados}
+El programa se ejecutó en Google Colab y las tres funcionalidades respondieron
+según lo esperado. El ejemplo del Listado~\ref{cod:salida} corresponde a una
+ejecución de prueba con tres calificaciones.
+
+\begin{lstlisting}[caption={Salida de una ejecución de prueba},label={cod:salida},numbers=none]
+Promedio general: 66.67
+  Ana Perez: 80.00 (Aprobado)
+  Luis Rojas: 40.00 (Reprobado)
+\end{lstlisting}
+
+\begin{itemize}
+  \item Se validan notas fuera del rango de 0 a 100 y valores no numéricos.
+  \item Los registros se conservan en el archivo de texto entre ejecuciones.
+  \item Los Issues \#1 y \#2 quedaron cerrados mediante Pull Requests integrados.
+\end{itemize}
+
+% ================================================
+% 9. CONCLUSIONES
+% ================================================
+\section{Conclusiones}
+Se logró desarrollar un sistema funcional de control de notas y documentarlo
+con las herramientas del semestre. El flujo de trabajo con Issues, ramas,
+Pull Requests y Merge permitió mantener un historial ordenado del proyecto, y
+\LaTeX{} facilitó generar un informe con índices, referencias y bibliografía
+automáticos.
+
+% ================================================
+% 10. BIBLIOGRAFIA
+% ================================================
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+
+% ================================================
+% 11. ANEXOS
+% ================================================
+\appendix
+\section{Evidencias}
+\label{anexo:evidencias}
+
+\subsection{Enlaces del proyecto}
+\begin{itemize}
+  \item Repositorio: \url{https://github.com/jhonatancalderon-hash/SIS2420-CONTROL-NOTAS-ACTIVIDAD-20}
+  \item Issues: \url{https://github.com/jhonatancalderon-hash/SIS2420-CONTROL-NOTAS-ACTIVIDAD-20/issues}
+  \item Pull Requests: \url{https://github.com/jhonatancalderon-hash/SIS2420-CONTROL-NOTAS-ACTIVIDAD-20/pulls}
+  \item Tablero Kanban: \url{PEGAR-ENLACE-DEL-PROYECTO-KANBAN}
+  \item Google Colab: \url{PEGAR-ENLACE-DE-COLAB}
+\end{itemize}
+
+\subsection{Capturas}
+\newcommand{\evidencia}[2]{%
+  \begin{figure}[htbp]\centering
+  \imagenopcional{#1.png}{width=0.9\textwidth}{#1.png}
+  \caption{#2}\end{figure}}
+
+\evidencia{ev01-repositorio}{Repositorio personal publicado en GitHub}
+\evidencia{ev02-commits}{Historial de commits y ramas utilizadas}
+\evidencia{ev03-issues}{Issues con responsable, etiquetas y Milestone}
+\evidencia{ev04-kanban}{Tablero Kanban con los Issues en Done}
+\evidencia{ev05-colab}{Código y ejecución del programa en Google Colab}
+\evidencia{ev06-readme}{README.md y manual de usuario}
+\evidencia{ev07-pullrequests}{Pull Requests integrados mediante Merge}
+\evidencia{ev08-issues-cerrados}{Issues resueltos y cerrados}
+
+\end{document}
